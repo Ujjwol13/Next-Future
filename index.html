@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bag Rakshyak</title>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="form-container">
+    <form id="bagForm">
+      <h1>Bag Rakshyak</h1>
+
+      <input type="text" placeholder="Enter Full Name" required>
+      <input type="tel" placeholder="Enter Phone Number" required>
+      <input type="date" required>
+
+      <select required>
+        <option value="" disabled selected>Choose Yatayat</option>
+        <option>Bageshwori Yatayat</option>
+        <option>Rapti Yatayat</option>
+        <option>Bullet Yatayat</option>
+      </select>
+
+      <input type="text" placeholder="Enter Ticket Number" required>
+
+      <!-- Two boxes side by side -->
+      <div class="display-row">
+        <!-- Left box -->
+        <div class="capture-group">
+          <div class="display-box" id="selfieBox"></div>
+          <button type="button" onclick="openCamera('selfieBox')">Capture Selfie</button>
+        </div>
+
+        <!-- Right box -->
+        <div class="capture-group">
+          <div class="display-box" id="ticketBox"></div>
+          <button type="button" onclick="openCamera('ticketBox')">Capture Ticket</button>
+        </div>
+      </div>
+
+      <!-- Big Bag Box -->
+      <div class="capture-group">
+        <div class="display-box big" id="bagBox"></div>
+        <button type="button" onclick="openCamera('bagBox')">Capture Bag Picture</button>
+      </div>
+
+      <button type="submit" class="submit-btn">Submit</button>
+    </form>
+  </div>
+
+  <!-- Camera overlay -->
+  <div class="camera-overlay" id="cameraOverlay">
+    <video id="cameraPreview" autoplay playsinline></video>
+    <div class="camera-actions">
+      <button onclick="capturePhoto()">📸 Capture</button>
+      <button onclick="closeCamera()">❌ Cancel</button>
+    </div>
+  </div>
+
+  <!-- Confirmation overlay -->
+  <div class="confirm-overlay" id="confirmOverlay">
+    <img id="capturedImage" alt="Captured Preview">
+    <div class="camera-actions">
+      <button onclick="savePhoto()">✅ Okay</button>
+      <button onclick="retryPhoto()">🔄 Try Again</button>
+    </div>
+  </div>
+
+  <!-- Hidden final card (for html2canvas screenshot only) -->
+  <div id="finalCard" class="final-card" style="display:none;">
+    <div class="top-row">
+  <div class="left-side">
+    <div class="photo-box" id="finalSelfie">Selfie</div>
+    <div class="info-box">
+      <p id="finalName">Full Name Here</p>
+      <p id="finalPhone">Phone Number Here</p>
+      <p id="finalTicketNo">Ticket Number Here</p>
+    </div>
+  </div>
+  <div class="photo-box" id="finalTicket">Ticket</div>
+</div>
+
+<div class="bag-box" id="finalBag">Bag Picture</div>
+
+  </div>
+
+  <!-- Final overlay after submit -->
+  <div class="final-overlay" id="finalOverlay">
+    <div class="final-content">
+      <img id="finalImage" alt="Final Generated Image">
+      <a id="downloadLink" class="download-btn" style="display:none;">Download Image</a>
+      <button id="closeFinal">Done</button>
+    </div>
+  </div>
+
+  <!-- JavaScript link -->
+  <script src="code.js"></script>
+</body>
+</html>
